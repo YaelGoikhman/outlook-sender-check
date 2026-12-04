@@ -35,7 +35,7 @@ function onMessageSendHandler(event) {
   var origCompleted = event.completed.bind(event);
   event = { completed: function (opts) { if (finished) return; finished = true; origCompleted(opts); } };
   setTimeout(function () {
-    event.completed({ allowEvent: false, errorMessage: "בדיקת כתובת השולח לא הסתיימה בזמן. ודאי שה-From נכון לפני שליחה. (stage: " + stage + ")" });
+    event.completed({ allowEvent: false, errorMessage: "The sender check did not finish in time. Please make sure the From address is correct before sending. (stage: " + stage + ")" });
   }, 6000);
 
   var item = Office.context.mailbox.item;
@@ -75,18 +75,18 @@ function onMessageSendHandler(event) {
       if (!external && !supportThread) { event.completed({ allowEvent: true }); return; }
 
       var reason = supportThread
-        ? "זו תשובה למייל שנשלח לתמיכה."
-        : "המייל נשלח ללקוח מחוץ לחברה.";
+        ? "This is a reply to an email that was sent to support."
+        : "This email is going to an external recipient (customer)."
       event.completed({
         allowEvent: false,
         errorMessage:
-          "שימי לב: המייל יוצא מהכתובת הפרטית ולא מהתמיכה.\n" +
+          "Heads up: this email is being sent from " + (fromAddr || "your private address") + ", not from support.\n" +
           reason + "\n" +
-          "כדי לתקן: לחצי Don't send ובחרי בשדה From את כתובת התמיכה."
+          "To fix: click Don't send and change the From field to " + SUPPORT_ADDRESS + "."
       });
     })
     .catch(function (e) {
-      event.completed({ allowEvent: false, errorMessage: "בדיקת כתובת השולח נכשלה. ודאי שה-From נכון לפני שליחה. (" + stage + "): " + (e && (e.message || e.name) || e) });
+      event.completed({ allowEvent: false, errorMessage: "The sender check failed. Please make sure the From address is correct before sending. (" + stage + "): " + (e && (e.message || e.name) || e) });
     });
 }
 
