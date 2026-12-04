@@ -29,14 +29,14 @@ function domainOf(addr) {
 }
 
 function onMessageSendHandler(event) {
-  // --- DEBUG v2: track progress; if stuck, report the stage instead of hanging ---
+  // Watchdog: if the check takes too long, stop and let the user decide instead of hanging.
   var stage = "start";
   var finished = false;
   var origCompleted = event.completed.bind(event);
   event = { completed: function (opts) { if (finished) return; finished = true; origCompleted(opts); } };
   setTimeout(function () {
-    event.completed({ allowEvent: false, errorMessage: "Sender Check debug v2: stuck at stage '" + stage + "'" });
-  }, 4000);
+    event.completed({ allowEvent: false, errorMessage: "בדיקת כתובת השולח לא הסתיימה בזמן. ודאי שה-From נכון לפני שליחה. (stage: " + stage + ")" });
+  }, 6000);
 
   var item = Office.context.mailbox.item;
   var fromAddr = "";
@@ -80,13 +80,13 @@ function onMessageSendHandler(event) {
       event.completed({
         allowEvent: false,
         errorMessage:
-          "שימי לב: את שולחת מ-" + (fromAddr || "הכתובת הפרטית") + "\n" +
+          "שימי לב: המייל יוצא מהכתובת הפרטית ולא מהתמיכה.\n" +
           reason + "\n" +
-          "כדי לשלוח מהתמיכה: Don't send, ואז לשנות את From ל-" + SUPPORT_ADDRESS + "."
+          "כדי לתקן: לחצי Don't send ובחרי בשדה From את כתובת התמיכה."
       });
     })
     .catch(function (e) {
-      event.completed({ allowEvent: false, errorMessage: "Sender Check debug v2: error at stage '" + stage + "': " + (e && (e.message || e.name) || e) });
+      event.completed({ allowEvent: false, errorMessage: "בדיקת כתובת השולח נכשלה. ודאי שה-From נכון לפני שליחה. (" + stage + "): " + (e && (e.message || e.name) || e) });
     });
 }
 
