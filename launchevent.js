@@ -29,23 +29,36 @@ function domainOf(addr) {
 }
 
 function onMessageSendHandler(event) {
+  // --- DEBUG v2: track progress; if stuck, report the stage instead of hanging ---
+  var stage = "start";
+  var finished = false;
+  var origCompleted = event.completed.bind(event);
+  event = { completed: function (opts) { if (finished) return; finished = true; origCompleted(opts); } };
+  setTimeout(function () {
+    event.completed({ allowEvent: false, errorMessage: "Sender Check debug v2: stuck at stage '" + stage + "'" });
+  }, 4000);
+
   var item = Office.context.mailbox.item;
   var fromAddr = "";
 
+  stage = "from";
   getAsyncP(function (cb) { item.from.getAsync(cb); })
     .then(function (from) {
       fromAddr = ((from && from.emailAddress) || "").toLowerCase();
       if (fromAddr === SUPPORT_ADDRESS.toLowerCase()) return null; // already from support
 
+      stage = "recipients+body";
       return Promise.all([
-        getAsyncP(function (cb) { item.to.getAsync(cb); }),
-        getAsyncP(function (cb) { item.cc.getAsync(cb); }),
-        getAsyncP(function (cb) { item.bcc.getAsync(cb); }),
+        getAsyncP(function (cb) { item.to.getAsync(cb); }).then(function (v) { stage += " to-ok"; return v; }),
+        getAsyncP(function (cb) { item.cc.getAsync(cb); }).then(function (v) { stage += " cc-ok"; return v; }),
+        getAsyncP(function (cb) { item.bcc.getAsync(cb); }).then(function (v) { stage += " bcc-ok"; return v; }),
         getAsyncP(function (cb) { item.body.getAsync(Office.CoercionType.Text, cb); })
+          .then(function (v) { stage += " body-ok"; return v; })
           .catch(function () { return ""; })
       ]);
     })
     .then(function (res) {
+      stage = "decide";
       if (!res) { event.completed({ allowEvent: true }); return; }
 
       var recipients = [].concat(res[0] || [], res[1] || [], res[2] || []);
@@ -72,9 +85,8 @@ function onMessageSendHandler(event) {
           "כדי לשלוח מהתמיכה: Don't send, ואז לשנות את From ל-" + SUPPORT_ADDRESS + "."
       });
     })
-    .catch(function () {
-      // Never block sending because of an add-in error.
-      event.completed({ allowEvent: true });
+    .catch(function (e) {
+      event.completed({ allowEvent: false, errorMessage: "Sender Check debug v2: error at stage '" + stage + "': " + (e && (e.message || e.name) || e) });
     });
 }
 
@@ -92,5 +104,9 @@ function showSender(event) {
   });
 }
 
-Office.actions.associate("onMessageSendHandler", onMessageSendHandler);
-Office.actions.associate("showSender", showSender);
+function registerHandlers() {
+  Office.actions.associate("onMessageSendHandler", onMessageSendHandler);
+  Office.actions.associate("showSender", showSender);
+}
+registerHandlers();
+Office.onReady(function () { registerHandlers(); });

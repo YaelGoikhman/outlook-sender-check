@@ -5,14 +5,14 @@
            xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
            xsi:type="MailApp">
   <Id>6f0c2a8e-4b1d-4e7a-9c35-2d8f1b7e5a90</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.0.1.0</Version>
   <ProviderName>CADY</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Support Sender Check"/>
   <Description DefaultValue="Warns before sending to customers from an address other than support."/>
   <IconUrl DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/assets/icon-64.png"/>
   <HighResolutionIconUrl DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/assets/icon-128.png"/>
-  <SupportUrl DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/commands.html"/>
+  <SupportUrl DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/commands.html?v=2"/>
   <AppDomains>
     <AppDomain>https://yaelgoikhman.github.io</AppDomain>
   </AppDomains>
@@ -27,7 +27,7 @@
   <FormSettings>
     <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/commands.html"/>
+        <SourceLocation DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/commands.html?v=2"/>
         <RequestedHeight>250</RequestedHeight>
       </DesktopSettings>
     </Form>
@@ -80,7 +80,7 @@
         <bt:Image id="Icon.80x80" DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/assets/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Commands.Url" DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/commands.html"/>
+        <bt:Url id="Commands.Url" DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/commands.html?v=2"/>
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="Group.Label" DefaultValue="Sender Check"/>
@@ -144,8 +144,8 @@
           <bt:Image id="Icon.80x80" DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/assets/icon-80.png"/>
         </bt:Images>
         <bt:Urls>
-          <bt:Url id="Commands.Url" DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/commands.html"/>
-          <bt:Url id="JSRuntime.Url" DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/launchevent.js"/>
+          <bt:Url id="Commands.Url" DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/commands.html?v=2"/>
+          <bt:Url id="JSRuntime.Url" DefaultValue="https://yaelgoikhman.github.io/outlook-sender-check/launchevent.js?v=2"/>
         </bt:Urls>
         <bt:ShortStrings>
           <bt:String id="Group.Label" DefaultValue="Sender Check"/>
