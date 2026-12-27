@@ -14,7 +14,7 @@ var SUPPORT_BRANDS = [
   { address: "support@nestorpcb.com", signature: "Nestor Support Team" }
 ];
 // Organization domains - anyone outside these is a customer.
-var INTERNAL_DOMAINS = ["cadysolutions.com", "nestorpcb.com"];
+var INTERNAL_DOMAINS = ["cadysolutions.com"];
 // ====================================================
 
 function getAsyncP(fn) {
